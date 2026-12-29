@@ -1,0 +1,81 @@
+﻿@page
+@model AppRazor.Pages.ListOfFriendsModel
+@{
+    ViewData["Title"] = "List of friends";
+}
+<div class="container px-4 py-4" id="list-of-items">
+    <h2 class="pb-2 border-bottom">List of friends</h2>
+
+    <p>Search on a country or a city.</p>
+    <p>Here you can find @Model.NrOfAddresses addresses </p>
+
+    <form method="get" novalidate>
+        <input asp-for="UseSeeds" class="form-check-input" type="checkbox">
+        <label asp-for="UseSeeds" class="form-check-label">Use seeded data</label>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+                <div class="row mb-2 text-center">
+                    <!-- Search filter-->
+                    <div class="row mb-1 text-center">
+                        <div class="col-md-6 ">
+                            <input asp-for="Filter" class="form-control" type="search" placeholder="Search">
+                        </div>
+                        <div class="col-md-2 ">
+                            <button class="btn btn-outline-success" type="submit">Search</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-2 text-center">
+                    <div class="col-md-5 themed-grid-head-col">Name</div>
+                    <div class="col-md-3 themed-grid-head-col">City</div>
+                    <div class="col-md-2 themed-grid-head-col">Country</div>
+                    <div class="col-md-2 themed-grid-head-col"></div>
+                </div>
+
+                @foreach (var address in Model.Addresses)
+                {
+                    @foreach (var friend in address.Friends)
+                    {
+                        <div class="row mb-2 text-center">
+                            <div class="col-md-5 themed-grid-col">
+                                <a asp-page="/ViewFriend" asp-route-id="@friend.FriendId">@friend.FirstName @friend.LastName</a>
+                            </div>
+                            <div class="col-md-3 themed-grid-col">@address.City</div>
+                            <div class="col-md-2 themed-grid-col">@address.Country</div>
+                            <div class="col-md-2 themed-grid-col">
+                                <a asp-page="/EditFriend" asp-route-id="@friend.FriendId" class="btn btn-secondary btn-sm m-1">Edit</a>
+                            </div>
+                        </div>
+                    }
+                }
+                <nav aria-label="Standard pagination example">
+                    <ul class="pagination">
+                        <li class="page-item @(Model.PageNr == 0 ? "disabled" : "")">
+                            <a class="page-link" asp-page="/ListOfFriends" asp-route-pageNr="@(Model.PageNr - 1)"
+                               asp-route-filter="@Model.Filter" asp-route-useSeeds="@Model.UseSeeds" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+
+                        @for (int i = 0; i < Model.PageCount; i++)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" asp-page="/ListOfFriends" asp-route-pageNr="@i"
+                                   asp-route-filter="@Model.Filter" asp-route-useSeeds="@Model.UseSeeds">@(i + 1)</a>
+                            </li>
+                        }
+
+                        <li class="page-item @(Model.PageNr >= Model.PageCount - 1 ? "disabled" : "")">
+                            <a class="page-link" asp-page="/ListOfFriends" asp-route-pageNr="@(Model.PageNr + 1)"
+                               asp-route-filter="@Model.Filter" asp-route-useSeeds="@Model.UseSeeds" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </form>
+</div>

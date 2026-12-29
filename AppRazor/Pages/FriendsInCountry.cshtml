@@ -1,0 +1,29 @@
+﻿@page
+@model AppRazor.Pages.FriendsInCountryModel
+@{
+    ViewData["Title"] = "Friends in " + Model.Country;
+}
+
+<div class="container px-4 py-4" id="friends-in-country">
+    <h2 class="pb-2 border-bottom">Friends and pets in @Model.Country</h2>
+    <p>Here you can see @Model.FriendsInCities.Count cities in @Model.Country.</p>
+
+    <div class="row mb-2 text-center">
+        <div class="col-md-5 themed-grid-head-col">City</div>
+        <div class="col-md-2 themed-grid-head-col">Nr of friends</div>
+        <div class="col-md-2 themed-grid-head-col">Nr of pets</div>
+        <div class="col-md-3 themed-grid-head-col"></div>
+    </div>
+
+    @foreach (var item in Model.FriendsInCities)
+    {
+        <div class="row mb-2 text-center">
+            <div class="col-md-5 themed-grid-col">@item.City</div>
+            <div class="col-md-2 themed-grid-col">@item.NrFriends</div>
+            <div class="col-md-2 themed-grid-col">@Model.NrPetsInCity(item.City)</div>
+            <div class="col-md-3 themed-grid-col">
+                <a asp-page="/ListOfFriends" asp-route-filter="@item.City" class="btn btn-primary btn-sm m-1">See friends</a>
+            </div>
+        </div>
+    }
+</div>

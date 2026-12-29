@@ -1,0 +1,59 @@
+﻿@page
+@model AppRazor.Pages.EditAddressModel
+@{
+    ViewData["Title"] = "Edit address";
+}
+<div class="container px-4 py-4" id="edit-item">
+    <form method="post" class="needs-validation" novalidate>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="FriendId" />
+
+        <h2 class="pb-2 border-bottom">
+            Edit address of a friend
+            <button class="btn btn-primary-outline" type="submit">
+                <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#save" /></svg>
+            </button>
+            <a asp-page="/ViewFriend" asp-route-id="@Model.FriendId" class="btn btn-primary-outline">
+                <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#undo" /></svg>
+            </a>
+        </h2>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label asp-for="Input.StreetAddress" class="form-label">Street address</label>
+                        <input asp-for="Input.StreetAddress" type="text" class="form-control">
+                        <span asp-validation-for="Input.StreetAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label asp-for="Input.ZipCode" class="form-label">Zip code</label>
+                        <input asp-for="Input.ZipCode" type="text" class="form-control">
+                        <span asp-validation-for="Input.ZipCode" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label asp-for="Input.City" class="form-label">City</label>
+                        <input asp-for="Input.City" type="text" class="form-control">
+                        <span asp-validation-for="Input.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label asp-for="Input.Country" class="form-label">Country</label>
+                        <input asp-for="Input.Country" type="text" class="form-control">
+                        <span asp-validation-for="Input.Country" class="text-danger"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

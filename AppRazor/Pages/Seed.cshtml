@@ -1,0 +1,39 @@
+﻿@page
+@model AppRazor.Pages.SeedModel
+@{
+    ViewData["Title"] = "Seed";
+}
+
+<!-- Page Seed -->
+<div class="container px-4 py-4" id="seed">
+    <h2 class="pb-2 border-bottom">Seed friends</h2>
+
+    <p>
+        The database currently contains @Model.NrOfFriends friends. Decide how many friends you want to seed.
+        You may also remove the old seeded data before your seeding.
+    </p>
+
+    <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+        <div class="col-md-7 col-lg-8">
+            <form class="needs-validation" method="post" novalidate>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label asp-for="FriendsToSeed" class="form-label">Number of friends</label>
+                        <input asp-for="FriendsToSeed" type="text" class="form-control">
+                        <span asp-validation-for="FriendsToSeed" class="text-danger"></span>
+
+                        <div class="form-check mt-2">
+                            <input asp-for="RemoveSeed" class="form-check-input" type="checkbox">
+                            <label asp-for="RemoveSeed" class="form-check-label">Clear before seeding</label>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-100 btn btn-primary btn-lg my-4" type="submit">Seed</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
